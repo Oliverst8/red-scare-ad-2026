@@ -85,11 +85,12 @@ if directed:
             if u not in can_reach_t:
                 can_reach_t.add(u)
                 stack.append(u)
+    if s not in can_reach_t:
+        print("-1")
+        exit(0)
     relevant_edges = [(u, v, w) for u, v, w in Edges if v in can_reach_t]
     res = bellman_ford(Dist, relevant_edges)
 else:
     res = BFS(Adjacency)
 
 print(res*-1)
-
-
